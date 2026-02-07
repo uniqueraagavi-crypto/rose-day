@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Yonit 🌹</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc, #ffe4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 45px;
+    text-align: center;
+    color: #7a2e3a;
+    width: 360px;
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#countdown {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+button {
+    margin-top: 22px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff7a9e;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff5f8a;
+}
+
+#secret {
+    display: none;
+    margin-top: 22px;
+    font-weight: 500;
+    animation: fadeIn 1.5s ease;
+}
+
+#qrSecret {
+    display: none;
+    margin-top: 18px;
+    font-weight: 500;
+    font-style: italic;
+    animation: fadeIn 2s ease;
+}
+
+.signature {
+    margin-top: 20px;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.rose {
+    position: absolute;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Rose Day, Babe 🌹</h1>
+
+    <p>
+        To the one who makes my days softer,<br>
+        my smiles warmer, and my heart calmer.<br><br>
+        This rose carries everything I feel for you —
+        gentle, real, and full of love 🤍
+    </p>
+
+    <div id="countdown"></div>
+
+    <button onclick="showLove()">Tap gently 💌</button>
+
+    <div id="secret">
+        🌸 You are my favorite feeling. Always. 🌸
+    </div>
+
+    <!-- Hidden QR-only message -->
+    <div id="qrSecret">
+        🌹 You found this because you scanned for me.<br>
+        And that alone tells me how much you care.<br>
+        I love you more than words, Yonit 🤍
+    </div>
+
+    <div class="signature">
+        — Yours, Ray 🤍
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0a3a9d5c7c.mp3?filename=soft-piano-ambient-11157.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove() {
+    document.getElementById("secret").style.display = "block";
+}
+
+// Love countdown
+const startDate = new Date("2023-10-14");
+const today = new Date();
+const diffTime = today - startDate;
+const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+document.getElementById("countdown").innerHTML =
+    `🤍 We’ve been in love for <b>${days}</b> days 🤍`;
+
+// QR-only secret
+const params = new URLSearchParams(window.location.search);
+if (params.get("from") === "qr") {
+    document.getElementById("qrSecret").style.display = "block";
+}
+
+// Floating roses
+function createRose() {
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌸";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    document.body.appendChild(rose);
+
+    setTimeout(() => {
+        rose.remove();
+    }, 7000);
+}
+
+setInterval(createRose, 500);
+</script>
+
+</body>
+</html>
